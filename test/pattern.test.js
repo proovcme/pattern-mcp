@@ -99,3 +99,17 @@ test('camp exports A4 tiled PDF plus full-size drawings',async()=>{
   assert.equal(files.length,6);assert.ok(files.at(-1).endsWith('pattern-a4.pdf'))
   assert.match((await fs.readFile(files.at(-1))).subarray(0,8).toString(),/%PDF-/)
 })
+test('Russian interactive wizard creates local pattern without editing JSON',async()=>{
+  const {spawnSync}=await import('node:child_process')
+  const cwd=await fs.mkdtemp(path.join(os.tmpdir(),'pattern-wizard-'))
+  const script=new URL('../src/wizard.js',import.meta.url).pathname
+  const input='1\nкремовый\nлистья\nхлопок\n39\n104\n90\n104\n45\n72\n34\n24\n25\n3,5\n\n\n140\nда\n'
+  const r=spawnSync(process.execPath,[script],{cwd,input,encoding:'utf8',timeout:20000})
+  assert.equal(r.status,0,r.stderr);assert.match(r.stdout,/Готово:/)
+  const base=path.join(cwd,'local-patterns')
+  const dirs=await fs.readdir(base);assert.equal(dirs.length,1)
+  const files=await fs.readdir(path.join(base,dirs[0]))
+  assert.ok(files.includes('pattern-a4.pdf'));assert.ok(files.includes('fabric.json'))
+  const brief=JSON.parse(await fs.readFile(path.join(base,dirs[0],'brief.json'),'utf8'))
+  assert.equal(brief.measurements.shoulderDrop,35);assert.equal(brief.intent.color,'кремовый')
+})

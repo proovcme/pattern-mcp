@@ -10,7 +10,8 @@
     "test": "node --test",
     "demo": "node src/cli.js examples/toy-shirt.json examples/output",
     "start": "node src/server.js",
-    "demo:camp": "node src/cli.js examples/camp-shirt.json examples/camp-output"
+    "demo:camp": "node src/cli.js examples/camp-shirt.json examples/camp-output",
+    "pattern": "node src/wizard.js"
   },
   "engines": {
     "node": ">=22"
