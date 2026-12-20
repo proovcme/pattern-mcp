@@ -1,11 +1,18 @@
 {
-  "garment": "short-sleeve shirt",
-  "style": "relaxed Hawaiian-inspired",
-  "color": "bright cream base",
-  "print": "tropical botanical",
-  "fabric": {"type": "woven cotton", "stretch": "none", "width_mm": null},
-  "fit": "relaxed",
-  "collar": "camp collar (not supported by initial adapter)",
-  "measurements_mm": {},
-  "status": "needs measurements and physical fitting"
+  "design": "camp-shirt",
+  "intent": {
+    "garment": "рубашка с короткими рукавами",
+    "style": "свободная гавайская рубашка",
+    "color": "кремовый фон",
+    "print": "тропические листья",
+    "fabric": {
+      "type": "тканый хлопок",
+      "stretch": "неэластичная",
+      "width_mm": null
+    },
+    "fit": "свободная посадка",
+    "collar": "отложной воротник без стойки"
+  },
+  "measurements": {},
+  "options": {}
 }

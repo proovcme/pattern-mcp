@@ -1,13 +1,15 @@
 ---
 name: pattern-design
-description: Draft and verify parametric sewing patterns using the Pattern MCP toolchain. Use for supported garment designs and individual measurements; never substitute a generated image for a pattern.
+description: Конструирование параметрических лекал одежды с Pattern MCP. Выбирает поддерживаемую конструкцию, уточняет мерки, проверяет геометрию и выпускает лекала; не подменяет конструирование генерацией изображений.
 ---
-# Workflow
-1. Establish garment type, intended body (human, doll, plush), fabric, stretch, ease and seam allowances. Record dimensions in millimetres. Distinguish body measurements from finished dimensions and seam allowances.
-2. Call list_patterns and get_required_measurements. Do not silently infer missing measures; label any user-authorized experiment as such.
-3. Call draft_pattern. Inspect panel IDs, cut quantities, construction marks and all declared joins.
-4. Call check_pattern. Resolve failures by changing measurements/options and drafting again; never manipulate the pass result.
-5. Call export_pattern only after geometric checks pass. Print full scale, test the calibration mark, cut a toile and evaluate physical fit. Iterate on the measurements and options.
-6. Treat illustrations as references only. Be explicit about unsupported collar/sleeve types, material behavior, stitch specifications, and unverified fit.
+# Рабочий процесс
 
-For human shirts use get_simon_spec and draft_simon. The FreeSewing adapter returns SVG/settings and is not independently seam-checked by this MCP; do not call the toy validator on the human SVG. Tell the user that a stand collar is supported and a camp collar is not. Preserve color/print/fabric preferences in intent. They do not replace body measurements or material behavior testing.
+1. Записать задачу: изделие, фасон, посадка, цвет, рисунок, материал, растяжимость, ширина ткани и мерки. Различать размер тела, прибавку и припуск на шов.
+2. Вызвать list_patterns, выбрать конструкцию. Для гавайской рубашки — camp-shirt, для игрушки — toy-drop-shoulder. Использовать get_design_spec.
+3. Вызвать prepare_brief. Спросить только отсутствующие мерки. Все линейные размеры передавать в миллиметрах. Не подставлять условные значения без согласия пользователя; отдельные демонстрационные мерки маркировать явно.
+4. Согласовать параметры фасона и прибавки. Цвет/рисунок хранить в intent; они не влияют автоматически на геометрию. Для эластичной ткани не применять модель неэластичной ткани без проверки.
+5. Вызвать draft_from_brief, inspect_pattern, check_pattern. При ошибке корректировать входные данные, а не отчёт. Для ткани при наличии ширины вызвать estimate_fabric.
+6. Выпустить комплект через export_pattern. Для человеческой рубашки есть А4 с нахлёстом. Печатать 100%, измерить контрольный отрезок 20 мм.
+7. Изготовить макет, оценить посадку, уточнить мерки и параметры, повторить построение. Не обещать готовое к производству изделие по одной проверке геометрии.
+
+Для рубашки Simon вызвать get_simon_spec и draft_simon. Это стандартный воротник со стойкой, а не гавайский. Нативный SVG FreeSewing не проверяется валидатором собственного графа швов.

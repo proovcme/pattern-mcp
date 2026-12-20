@@ -53,10 +53,10 @@ export function draftToy(m,opts={}) {
   const mirror=pts=>pts.map(([x,y])=>[-x,y])
   const p=[
     panel('back',back,backSeams,1,o.allowance,[[0,depth+4],[0,body-3]]),
-    panel('front_left',front,frontSeams,1,o.allowance,[[w/2,depth+4],[w/2,body-3]],'Fold placket on centre line x=0'),
-    panel('front_right',mirror(front),Object.fromEntries(Object.entries(frontSeams).map(([k,v])=>[k,mirror(v)])),1,o.allowance,[[-w/2,depth+4],[-w/2,body-3]],'Fold placket on centre line x=0'),
-    panel('sleeve',sleeve,{capFront:[[0,0],[arm,0]],capBack:[[arm,0],[sleeveW,0]],underL:[sleeve[0],sleeve[3]],underR:[sleeve[1],sleeve[2]]},2,o.allowance,[[sleeveW/2,0],[sleeveW/2,m.sleeveLength]],'Cut 2; mark cap midpoint'),
-    panel('collar_band',collar,{neck:[[0,0],[collarL,0]]},1,o.allowance,[[0,h],[collarL,h]],'Fold lengthwise; prototype straight band, not camp collar')
+    panel('front_left',front,frontSeams,1,o.allowance,[[w/2,depth+4],[w/2,body-3]],'Сгиб планки по линии центра переда x=0'),
+    panel('front_right',mirror(front),Object.fromEntries(Object.entries(frontSeams).map(([k,v])=>[k,mirror(v)])),1,o.allowance,[[-w/2,depth+4],[-w/2,body-3]],'Сгиб планки по линии центра переда x=0'),
+    panel('sleeve',sleeve,{capFront:[[0,0],[arm,0]],capBack:[[arm,0],[sleeveW,0]],underL:[sleeve[0],sleeve[3]],underR:[sleeve[1],sleeve[2]]},2,o.allowance,[[sleeveW/2,0],[sleeveW/2,m.sleeveLength]],'Кроить две детали; отметить середину оката'),
+    panel('collar_band',collar,{neck:[[0,0],[collarL,0]]},1,o.allowance,[[0,h],[collarL,h]],'Сгиб вдоль детали; пробная прямая полоса, не отложной воротник')
   ]
   const join=(a,b)=>({a,b})
   const joins=[
@@ -68,7 +68,7 @@ export function draftToy(m,opts={}) {
     join(['back.neck','front_left.neck','front_right.neck'],['collar_band.neck'])
   ]
   return {schema:'pattern-mcp/v1',design:'toy-drop-shoulder',units:'mm',measurements:m,options:o,panels:p,joins,
-    warnings:['Experimental straight-edge block; not a fitted human shirt. Physical toile required.','Chest measurement must be supplied; toy example uses belly as an explicit assumption.','ShoulderWidth guides neckline only; drop shoulder is determined by torso width.','Collar is a straight band, not a lapel or camp collar.']}
+    warnings:['Пробная конструкция для игрушки; необходим пошив макета.','Обхват груди необходимо измерить; в примере он принят равным обхвату живота.','Ширина плеч используется для горловины, спущенное плечо определяется шириной корпуса.','Воротник — прямая полоса, не отложной воротник.']}
 }
 export function checkPattern(model) {
   if(model?.schema!=='pattern-mcp/v1'||model.units!=='mm'||!Array.isArray(model.panels)||!Array.isArray(model.joins)) throw Error('Invalid pattern model')
@@ -93,5 +93,5 @@ export function checkPattern(model) {
     }
     return {panel:p.id,kind,area:Math.abs(area)/2,crossings,zeroEdges,pass:!!finite&&Math.abs(area)>1&&crossings===0&&zeroEdges===0}
   }))
-  return {pass:seams.every(s=>s.pass)&&rings.every(r=>r.pass),seams,rings,limitations:['Only declared seam lengths and polygon integrity; not fit, ease distribution, stitchability or physical validation.']}
+  return {pass:seams.every(s=>s.pass)&&rings.every(r=>r.pass),seams,rings,limitations:['Проверены только заданные сопряжения и целостность контуров; посадка и технология пошива не подтверждены.']}
 }

@@ -207,6 +207,6 @@
     }
   ],
   "limitations": [
-    "Only declared seam lengths and polygon integrity; not fit, ease distribution, stitchability or physical validation."
+    "Проверены только заданные сопряжения и целостность контуров; посадка и технология пошива не подтверждены."
   ]
 }

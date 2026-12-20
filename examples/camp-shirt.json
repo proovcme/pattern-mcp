@@ -1,0 +1,6 @@
+{
+  "design": "camp-shirt",
+  "intent": {"color":"кремовый и зелёный","print":"тропические листья","fabric":"неэластичный хлопок","style":"свободная гавайская рубашка"},
+  "measurements": {"neck":390,"chest":1040,"waist":900,"hips":1040,"shoulderWidth":450,"backLength":720,"upperArm":340,"sleeveLength":240,"armholeDepth":250,"shoulderDrop":35},
+  "options": {"bodyEase":160,"armEase":80,"allowance":10,"hemAllowance":25}
+}

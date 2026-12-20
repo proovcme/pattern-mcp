@@ -1,21 +1,37 @@
-# Pattern MCP
+# Pattern MCP — ИИ-конструктор одежды
 
-Open-source, local toolkit for agent-assisted garment patternmaking. The agent turns a garment brief into measurements and design options, calls deterministic patternmaking tools, checks the resulting geometry, and exports cutting patterns. No image generator is involved in drafting.
+Открытый локальный инструментарий для параметрического конструирования одежды. Пользователь описывает задачу: фасон, размер или мерки, желаемую посадку, материал, цвет и рисунок. ИИ подбирает поддерживаемую конструкцию, уточняет недостающие мерки, вызывает расчётный движок, проверяет геометрию и выпускает лекала.
 
-## Status — 0.1.0 experimental
+Не генератор картинок: источником правды служит параметрическая модель изделия.
 
-| Route | Output | Status |
-| --- | --- | --- |
-| Toy drop-shoulder shirt | Parametric JSON, checks, SVG, DXF, 1:1 PDF | Prototype; straight-edge panels, straight collar band, physical fitting required |
-| Adult button-down shirt (FreeSewing Simon) | SVG, settings and upstream warnings | Real upstream engine; short sleeves available, standard stand collar (not a camp collar) |
+[English overview (v0.1)](README.en.md)
 
-The two routes are intentionally distinct. The experimental toy block does not substitute for a human garment construction system. Neither route has had a physical fitting in this project. The toy model checks only declared seam lengths and polygon integrity; the Simon adapter has no independent seam checker yet.
+## Версия 0.2.0 — экспериментальная
 
-**Quick demo:** [toy pattern PDF](examples/output/pattern.pdf) and [geometric checks](examples/output/checks.json). The chest was not supplied in the toy brief; the example explicitly assumes 140 mm, equal to belly circumference. No personal data is required to run this project.
+| Конструкция | Результат |
+| --- | --- |
+| Гавайская рубашка `camp-shirt` | Восемь типов деталей, криволинейные проймы и окаты, отложной воротник без стойки, подборта, припуски, контрольные метки, А4 |
+| Рубашка для игрушки `toy-drop-shoulder` | Пять типов деталей, упрощённые прямолинейные контуры и воротник-полоса |
+| FreeSewing Simon | Взрослая рубашка с коротким рукавом, стандартный воротник на стойке; SVG от внешнего движка |
 
-## Install
+**Важно:** конструкции не прошли физический пошив и примерку. Гавайская рубашка имеет упрощённый симметричный баланс без вытачек. Геометрическая проверка не гарантирует посадку, удобство и технологичность.
 
-Requires Node.js 22+. No API key, account or network is required when running after dependency installation.
+## Попробовать
+
+Примеры с синтетическими мерками, не с данными реального человека:
+
+- [Гавайская рубашка, PDF А4](examples/camp-output/pattern-a4.pdf) — 50 листов, масштаб 1:1, нахлёст 10 мм.
+- [Гавайская рубашка, PDF для плоттера](examples/camp-output/pattern.pdf).
+- [Модель изделия JSON](examples/camp-output/pattern.json), [DXF](examples/camp-output/pattern.dxf), [SVG](examples/camp-output/pattern.svg).
+- [Отчёт геометрических проверок](examples/camp-output/checks.json).
+- [Консервативная оценка расхода ткани](examples/camp-output/fabric.json).
+- [Пробная рубашка для игрушки](examples/output/pattern.pdf).
+
+Лекала подписаны на русском. Печать — строго 100%, без подгонки к странице, проверить контрольный отрезок 20 мм. Для А4 совмещать метки нахлёста. Цвет и рисунок сохраняются в задании, но не изменяют геометрию автоматически.
+
+## Установка
+
+Node.js 22 или выше. После установки зависимостей сервис работает локально, без ключей API и облачного расчёта.
 
 ```sh
 git clone https://github.com/proovcme/pattern-mcp.git
@@ -23,79 +39,98 @@ cd pattern-mcp
 npm ci
 npm test
 npm run demo
+npm run demo:camp
 ```
 
-MCP configuration (stdio):
+Конфигурация MCP (stdio):
 
 ```json
 {
   "mcpServers": {
     "pattern-mcp": {
       "command": "node",
-      "args": ["/absolute/path/pattern-mcp/src/server.js"],
-      "env": {"PATTERN_OUTPUT_DIR": "/absolute/path/local-patterns"}
+      "args": ["/абсолютный/путь/pattern-mcp/src/server.js"],
+      "env": {"PATTERN_OUTPUT_DIR": "/абсолютный/путь/лекала"}
     }
   }
 }
 ```
 
-Without an output directory, the MCP creates unique output folders in the system temp directory. The CLI writes to the user-specified destination.
+Без переменной окружения сервер создаёт уникальные папки во временном каталоге ОС.
 
-## User workflow
+## Как это работает
 
-1. Brief: garment category, style, fit, color, print, fabric type/stretch/width, and measurements. See [example intent](examples/intent.json).
-2. Agent asks for missing measurements and selects a supported construction. Color and print are retained as intent, not hallucinated geometry.
-3. Parametric engine makes the pattern from measurements and supported design options.
-4. Validate seam interfaces/contours where supported; record upstream warnings.
-5. Export 1:1 drawings, verify print scale, sew a toile and evaluate fit.
+1. Пользователь задаёт фасон, цвет, ткань, посадку и мерки.
+2. ИИ формирует [задание](examples/intent.json), выбирает конструкцию и вызывает `prepare_brief`.
+3. MCP возвращает отсутствующие мерки на русском. ИИ уточняет их, не придумывая значений.
+4. `draft_from_brief` строит геометрию. Параметры, намерение, конструкция и результат хранятся отдельно.
+5. `check_pattern` проверяет сопряжения и контуры. `estimate_fabric` оценивает расход при заданной ширине материала.
+6. `export_pattern` выпускает комплект лекал. Дальше — макет, примерка и корректировка мерок/параметров.
 
-### MCP tools
+## Инструменты MCP
 
-| Tool | Purpose |
+| Инструмент | Назначение |
 | --- | --- |
-| `list_patterns` | Supported constructions and maturity |
-| `get_required_measurements` | Toy measures and default options (mm) |
-| `draft_pattern` | Toy block and semantic JSON |
-| `inspect_pattern` | Toy panel metadata |
-| `check_pattern` | Declared seam and contour checks |
-| `export_pattern` | Toy JSON, report, SVG, DXF, PDF |
-| `get_simon_spec` | Human shirt measurements and options |
-| `draft_simon` | Draft human shirt into SVG and settings JSON |
+| `list_patterns` | Каталог поддерживаемых конструкций |
+| `get_design_spec` | Русские названия мерок и параметры конструкции |
+| `prepare_brief` | Проверка задания и перечень отсутствующих мерок |
+| `draft_from_brief` | Построение модели изделия из задания |
+| `inspect_pattern` | Детали, количество, типы сопряжений, предупреждения |
+| `check_pattern` | Контуры и длины сопряжений |
+| `estimate_fabric` | Прямоугольная раскладка с сохранением долевой нити |
+| `export_pattern` | JSON, проверки, SVG, DXF, полноразмерный PDF, для camp-shirt также А4 |
+| `get_required_measurements`, `draft_pattern` | Первоначальный интерфейс для игрушки |
+| `get_simon_spec`, `draft_simon` | Адаптер FreeSewing |
 
-The [agent skill](skills/pattern-design/SKILL.md) describes the workflow. Use actual measurements; do not silently substitute model presets.
+## Мерки для гавайской рубашки
 
-## Model / architecture
+Все геометрические размеры в миллиметрах; имена полей стабильны для программной интеграции.
+
+| Поле | Мерка |
+| --- | --- |
+| neck | Обхват шеи |
+| chest | Обхват груди |
+| waist | Обхват талии |
+| hips | Обхват бёдер |
+| shoulderWidth | Ширина плеч между плечевыми точками |
+| backLength | Длина изделия от высшей плечевой точки |
+| upperArm | Обхват плеча |
+| sleeveLength | Длина рукава от конца спущенного плеча |
+| armholeDepth | Глубина проймы от высшей плечевой точки |
+| shoulderDrop | Понижение плеча |
+
+Параметры фасона включают прибавки по корпусу и рукаву, величину спуска плеча, глубину горловины, ширину подборта, отлёт и размер концов воротника, припуски на швы и низ. Значения по умолчанию предназначены для свободного кроя, но требуют подтверждения конструктором.
+
+## Архитектура
 
 ```text
-Garment brief + measurements + fabric
-           |
-           v
-Agent (domain skills, chooses supported construction)
-           |
-           v
-MCP -> pattern engines (toy block / FreeSewing)
-           |
-           v
-Pattern model + seam interfaces + allowances
-           |
-           v
-Geometric checks -> cutting files -> physical toile
+Задание + мерки + материал
+             |
+       Агент + скиллы
+             |
+            MCP
+             |
+   Параметрические движки
+             |
+   Модель + детали + швы
+             |
+  Геометрические проверки
+             |
+ Лекала + раскладка + пошив
 ```
 
-The toy model stores millimetre coordinates, named seam sequences and explicit matching pairs, cutting contours, grain direction and cut counts. Its short sleeves have straight attachment edges; the collar is a simplified band rather than a Hawaiian camp collar. The model uses a common side seam length to reconcile front/back length. The sample is an engineering test, not a production-ready sewing pattern.
+[Скилл конструктора](skills/pattern-design/SKILL.md) · [Архитектура и ограничения](docs/architecture-ru.md)
 
-The toy PDF has a separate full-scale A4 page per panel (larger custom size if necessary; no automatic A4 tiling), a 20 mm calibration line, and cut quantities. Print at actual size, not "fit to page." DXF uses millimetres and separate CUT/SEAM/GRAIN layers; no apparel-specific AAMA/ASTM DXF semantics yet.
+Проверка сопряжений использует длины дискретизированных контуров, допуск 0,5 мм. Контуры разреза строятся Clipper. Не проверяются индивидуальный баланс, положение вытачек, перекант воротника и свойства ткани. Консервативная раскладка размещает ограничивающие прямоугольники без поворота; она не выполняет точное вложение и совмещение принта.
 
-## Roadmap
+## Дальше
 
-- Camp / convertible collar and relaxed Hawaiian shirt construction, with test garments.
-- Explicit material model, ease and shrinkage planning.
-- Curved seam matching, seam walk, notches, darts and graded patterns.
-- GarmentCode / PyGarment adapter for stitch graphs and 3D assembly.
-- Print tiling and apparel-specific DXF interoperability.
-- Fabric nesting with grain direction, nap and print repeat constraints.
-- Regression fixtures from measured, physically sewn garments.
+- Пошив пробного изделия и корректировка конструкции по результатам примерки.
+- Посадка с индивидуальным балансом переда/спинки, дополнительные воротники и рукава.
+- Адаптер GarmentCode / PyGarment для семантического графа швов и 3D-примерки.
+- Настоящая оптимизация раскладки с долевой, ворсом и раппортом.
+- Специализированный DXF AAMA/ASTM, градация, технологические операции.
 
-## Credits and license
+## Лицензия
 
-Pattern MCP source is MIT. FreeSewing Simon is designed and coded by Joost De Cock and provided by the FreeSewing project (MIT): https://freesewing.dev/ and https://codeberg.org/freesewing/freesewing. The prototype toy construction is independent. GarmentCode is a planned integration, not installed or claimed as functioning: https://github.com/maria-korosteleva/GarmentCode. Third-party dependencies retain their own licenses.
+Код Pattern MCP — MIT. FreeSewing Simon создан Joost De Cock / FreeSewing (MIT): https://freesewing.dev/ и https://codeberg.org/freesewing/freesewing. Noto Sans используется по [SIL Open Font License](assets/fonts/OFL.txt). GarmentCode — планируемая интеграция, пока не подключён: https://github.com/maria-korosteleva/GarmentCode. У зависимостей собственные лицензии.

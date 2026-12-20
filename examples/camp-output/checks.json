@@ -1,0 +1,334 @@
+{
+  "pass": true,
+  "seams": [
+    {
+      "a": [
+        "back.shoulderL"
+      ],
+      "b": [
+        "front_right.shoulder"
+      ],
+      "left": 175.52492700468503,
+      "right": 175.52492700468503,
+      "delta": 0,
+      "pass": true
+    },
+    {
+      "a": [
+        "back.shoulderR"
+      ],
+      "b": [
+        "front_left.shoulder"
+      ],
+      "left": 175.52492700468503,
+      "right": 175.52492700468503,
+      "delta": 0,
+      "pass": true
+    },
+    {
+      "a": [
+        "back.sideL"
+      ],
+      "b": [
+        "front_right.side"
+      ],
+      "left": 470,
+      "right": 470,
+      "delta": 0,
+      "pass": true
+    },
+    {
+      "a": [
+        "back.sideR"
+      ],
+      "b": [
+        "front_left.side"
+      ],
+      "left": 470,
+      "right": 470,
+      "delta": 0,
+      "pass": true
+    },
+    {
+      "a": [
+        "back.armL"
+      ],
+      "b": [
+        "sleeve.capL"
+      ],
+      "left": 230.88307641433755,
+      "right": 230.88307641433752,
+      "delta": 2.842170943040401e-14,
+      "pass": true
+    },
+    {
+      "a": [
+        "front_right.arm"
+      ],
+      "b": [
+        "sleeve.capR"
+      ],
+      "left": 230.88307641433755,
+      "right": 230.88307641433752,
+      "delta": 2.842170943040401e-14,
+      "pass": true
+    },
+    {
+      "a": [
+        "back.armR"
+      ],
+      "b": [
+        "sleeve.capL"
+      ],
+      "left": 230.88307641433755,
+      "right": 230.88307641433752,
+      "delta": 2.842170943040401e-14,
+      "pass": true
+    },
+    {
+      "a": [
+        "front_left.arm"
+      ],
+      "b": [
+        "sleeve.capR"
+      ],
+      "left": 230.88307641433755,
+      "right": 230.88307641433752,
+      "delta": 2.842170943040401e-14,
+      "pass": true
+    },
+    {
+      "a": [
+        "sleeve.underL"
+      ],
+      "b": [
+        "sleeve.underR"
+      ],
+      "left": 174.9053504521615,
+      "right": 174.9053504521615,
+      "delta": 0,
+      "pass": true
+    },
+    {
+      "a": [
+        "front_left.opening"
+      ],
+      "b": [
+        "facing_left.opening"
+      ],
+      "left": 620,
+      "right": 620,
+      "delta": 0,
+      "pass": true
+    },
+    {
+      "a": [
+        "front_right.opening"
+      ],
+      "b": [
+        "facing_right.opening"
+      ],
+      "left": 620,
+      "right": 620,
+      "delta": 0,
+      "pass": true
+    },
+    {
+      "a": [
+        "front_left.neck"
+      ],
+      "b": [
+        "facing_left.neck"
+      ],
+      "left": 136.556723213909,
+      "right": 136.556723213909,
+      "delta": 0,
+      "pass": true
+    },
+    {
+      "a": [
+        "front_right.neck"
+      ],
+      "b": [
+        "facing_right.neck"
+      ],
+      "left": 136.556723213909,
+      "right": 136.556723213909,
+      "delta": 0,
+      "pass": true
+    },
+    {
+      "a": [
+        "back.neck",
+        "front_left.neck",
+        "front_right.neck"
+      ],
+      "b": [
+        "collar_upper.neck"
+      ],
+      "left": 429.5749333640757,
+      "right": 429.57493336407555,
+      "delta": 1.7053025658242404e-13,
+      "pass": true
+    },
+    {
+      "a": [
+        "back.neck",
+        "front_left.neck",
+        "front_right.neck"
+      ],
+      "b": [
+        "collar_lower.neck"
+      ],
+      "left": 429.5749333640757,
+      "right": 429.57493336407555,
+      "delta": 1.7053025658242404e-13,
+      "pass": true
+    },
+    {
+      "a": [
+        "collar_upper.outer"
+      ],
+      "b": [
+        "collar_lower.outer"
+      ],
+      "left": 581.0936539868013,
+      "right": 581.0936539868013,
+      "delta": 0,
+      "pass": true
+    }
+  ],
+  "rings": [
+    {
+      "panel": "back",
+      "kind": "outline",
+      "area": 401224.4721721132,
+      "crossings": 0,
+      "zeroEdges": 0,
+      "pass": true
+    },
+    {
+      "panel": "back",
+      "kind": "cut",
+      "area": 436032.1605859999,
+      "crossings": 0,
+      "zeroEdges": 0,
+      "pass": true
+    },
+    {
+      "panel": "front_left",
+      "kind": "outline",
+      "area": 207834.37927212182,
+      "crossings": 0,
+      "zeroEdges": 0,
+      "pass": true
+    },
+    {
+      "panel": "front_left",
+      "kind": "cut",
+      "area": 232775.8120125,
+      "crossings": 0,
+      "zeroEdges": 0,
+      "pass": true
+    },
+    {
+      "panel": "front_right",
+      "kind": "outline",
+      "area": 207834.37927212182,
+      "crossings": 0,
+      "zeroEdges": 0,
+      "pass": true
+    },
+    {
+      "panel": "front_right",
+      "kind": "cut",
+      "area": 232775.81201249998,
+      "crossings": 0,
+      "zeroEdges": 0,
+      "pass": true
+    },
+    {
+      "panel": "sleeve",
+      "kind": "outline",
+      "area": 92477.55965134941,
+      "crossings": 0,
+      "zeroEdges": 0,
+      "pass": true
+    },
+    {
+      "panel": "sleeve",
+      "kind": "cut",
+      "area": 111302.7025065,
+      "crossings": 0,
+      "zeroEdges": 0,
+      "pass": true
+    },
+    {
+      "panel": "facing_left",
+      "kind": "outline",
+      "area": 55826.51015679674,
+      "crossings": 0,
+      "zeroEdges": 0,
+      "pass": true
+    },
+    {
+      "panel": "facing_left",
+      "kind": "cut",
+      "area": 72125.54823399997,
+      "crossings": 0,
+      "zeroEdges": 0,
+      "pass": true
+    },
+    {
+      "panel": "facing_right",
+      "kind": "outline",
+      "area": 55826.51015679674,
+      "crossings": 0,
+      "zeroEdges": 0,
+      "pass": true
+    },
+    {
+      "panel": "facing_right",
+      "kind": "cut",
+      "area": 72125.54648,
+      "crossings": 0,
+      "zeroEdges": 0,
+      "pass": true
+    },
+    {
+      "panel": "collar_upper",
+      "kind": "outline",
+      "area": 26695.737418395744,
+      "crossings": 0,
+      "zeroEdges": 0,
+      "pass": true
+    },
+    {
+      "panel": "collar_upper",
+      "kind": "cut",
+      "area": 37249.81666999999,
+      "crossings": 0,
+      "zeroEdges": 0,
+      "pass": true
+    },
+    {
+      "panel": "collar_lower",
+      "kind": "outline",
+      "area": 26695.737418395744,
+      "crossings": 0,
+      "zeroEdges": 0,
+      "pass": true
+    },
+    {
+      "panel": "collar_lower",
+      "kind": "cut",
+      "area": 37249.81666999999,
+      "crossings": 0,
+      "zeroEdges": 0,
+      "pass": true
+    }
+  ],
+  "limitations": [
+    "Проверены только заданные сопряжения и целостность контуров; посадка и технология пошива не подтверждены."
+  ]
+}

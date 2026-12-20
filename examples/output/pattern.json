@@ -304,7 +304,7 @@
           57
         ]
       ],
-      "note": "Fold placket on centre line x=0"
+      "note": "Сгиб планки по линии центра переда x=0"
     },
     {
       "id": "front_right",
@@ -422,7 +422,7 @@
           57
         ]
       ],
-      "note": "Fold placket on centre line x=0"
+      "note": "Сгиб планки по линии центра переда x=0"
     },
     {
       "id": "sleeve",
@@ -516,7 +516,7 @@
           30
         ]
       ],
-      "note": "Cut 2; mark cap midpoint"
+      "note": "Кроить две детали; отметить середину оката"
     },
     {
       "id": "collar_band",
@@ -580,7 +580,7 @@
           8
         ]
       ],
-      "note": "Fold lengthwise; prototype straight band, not camp collar"
+      "note": "Сгиб вдоль детали; пробная прямая полоса, не отложной воротник"
     }
   ],
   "joins": [
@@ -668,9 +668,10 @@
     }
   ],
   "warnings": [
-    "Experimental straight-edge block; not a fitted human shirt. Physical toile required.",
-    "Chest measurement must be supplied; toy example uses belly as an explicit assumption.",
-    "ShoulderWidth guides neckline only; drop shoulder is determined by torso width.",
-    "Collar is a straight band, not a lapel or camp collar."
-  ]
+    "Пробная конструкция для игрушки; необходим пошив макета.",
+    "Обхват груди необходимо измерить; в примере он принят равным обхвату живота.",
+    "Ширина плеч используется для горловины, спущенное плечо определяется шириной корпуса.",
+    "Воротник — прямая полоса, не отложной воротник."
+  ],
+  "intent": {}
 }
