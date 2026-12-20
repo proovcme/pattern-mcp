@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Локальный конструктор выкроек одежды по индивидуальным меркам.">
+  <title>Pattern MCP — конструктор выкроек</title>
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="Pattern MCP — начало"><span class="brand-mark" aria-hidden="true">P</span><span>Pattern<span class="brand-light"> MCP</span><small>Конструктор выкроек</small></span></a>
+    <div class="top-right"><span class="local"><i></i>Локальное приложение</span><a class="help" href="#help">Как пользоваться</a></div>
+  </header>
+  <main>
+    <div class="intro"><div><h1>Выкройка по вашим меркам</h1><p>Выберите конструкцию и задайте размеры. Проверим сопряжения и подготовим лекала для печати.</p></div><button id="sample-button" class="secondary" type="button">Загрузить пример</button></div>
+    <div class="workbench">
+      <section class="form-area" aria-label="Параметры выкройки">
+        <form id="form">
+          <div class="section-title"><h2>Изделие</h2></div>
+          <div class="design-switch" role="group" aria-label="Выбор конструкции">
+            <button type="button" class="design active" data-design="camp-shirt"><span class="design-icon">▱</span><span><strong>Гавайская рубашка</strong><small>Для человека</small></span><i></i></button>
+            <button type="button" class="design" data-design="toy-drop-shoulder"><span class="design-icon toy">▱</span><span><strong>Рубашка для игрушки</strong><small>Пробная конструкция</small></span><i></i></button>
+          </div>
+          <div class="section-title spaced"><h2>Мерки</h2><span class="unit">см</span></div>
+          <div id="measurements" class="fields"></div>
+          <div class="section-title spaced"><h2>Ткань и фасон</h2></div>
+          <div class="fields intent">
+            <label>Цвет<input id="color" placeholder="Например, кремовый" maxlength="500"></label>
+            <label>Рисунок<input id="print" placeholder="Тропические листья" maxlength="500"></label>
+            <label class="wide">Материал<input id="fabric" placeholder="Неэластичный хлопок" maxlength="500"></label>
+            <label class="wide" id="width-field">Ширина ткани, см<input type="number" id="fabric-width" min="1" max="1000" step="any" placeholder="140"></label>
+          </div>
+          <details class="settings" open><summary>Посадка и припуски</summary><div id="options" class="fields compact"></div></details>
+          <div id="error" class="error" role="alert" hidden></div>
+          <button type="submit" class="primary" id="build-button">Построить выкройку <span aria-hidden="true">→</span></button>
+          <p class="form-foot">Мерки остаются на вашем компьютере.</p>
+        </form>
+      </section>
+      <section class="right-area" aria-label="Результат построения">
+        <div class="panel-top"><div><h2>Лекала</h2><p id="preview-caption">Предварительный просмотр деталей изделия</p></div><span class="status" id="state"><i></i>Ожидание мерок</span></div>
+        <div class="canvas" id="canvas"><div class="empty"><div class="empty-mark">⌑</div><h3>Здесь появятся лекала</h3><p>Введите свои мерки или загрузите пример.</p><button class="secondary" type="button" id="empty-sample">Посмотреть пример</button></div></div>
+        <div class="legend"><span><i class="line-cut"></i>Линия реза</span><span><i class="line-seam"></i>Линия шва</span><span><i class="line-grain"></i>Долевая / метки</span><span class="legend-end">PDF: печатать в масштабе 100%</span></div>
+        <section id="results" class="results" hidden>
+          <div id="metrics" class="metrics"></div>
+          <div class="result-head"><h2>Файлы для раскроя</h2></div>
+          <div id="downloads" class="downloads"></div>
+          <div id="warnings" class="warnings"></div>
+        </section>
+      </section>
+    </div>
+    <details class="help-section" id="help"><summary>Как пользоваться выкройкой</summary><p>Распечатайте PDF на А4 с масштабом 100%, без подгонки к листу. Проверьте контрольный отрезок 20 мм. Совместите листы по регистрационным меткам. Сшейте пробный макет и проверьте посадку, прежде чем раскраивать основную ткань.</p><p>Конструкции экспериментальные; геометрическая проверка не заменяет примерку. Цвет и рисунок сохраняются в задании, но не изменяют геометрию лекал.</p></details>
+  </main>
+  <footer><span>Pattern MCP</span><span>Мерки и лекала хранятся локально</span></footer>
+</body>
+</html>

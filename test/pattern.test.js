@@ -113,3 +113,30 @@ test('Russian interactive wizard creates local pattern without editing JSON',asy
   const brief=JSON.parse(await fs.readFile(path.join(base,dirs[0],'brief.json'),'utf8'))
   assert.equal(brief.measurements.shoulderDrop,35);assert.equal(brief.intent.color,'кремовый')
 })
+
+test('local web app serves both designs, generates downloadable PDF and rejects cross-site requests',async()=>{
+  const {createWebServer}=await import('../src/web.js')
+  const outputDir=await fs.mkdtemp(path.join(os.tmpdir(),'pattern-web-test-'))
+  const server=createWebServer({outputDir})
+  await new Promise((resolve,reject)=>{server.once('error',reject);server.listen(0,'127.0.0.1',resolve)})
+  try{
+    const base='http://127.0.0.1:'+server.address().port
+    const index=await fetch(base);assert.equal(index.status,200);assert.match(await index.text(),/Выкройка по вашим меркам/)
+    assert.equal((await fetch(base+'/app.js')).status,200)
+    const catalog=await (await fetch(base+'/api/designs')).json()
+    assert.equal(catalog.designs.length,2)
+    for(const s of catalog.designs){
+      const res=await fetch(base+'/api/draft',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...s.sample,design:s.design,fabricWidth:1400})})
+      assert.equal(res.status,200,await res.clone().text())
+      const d=await res.json();assert.ok(d.report.pass)
+      const pdf=d.files.find(f=>f.name===(s.design==='camp-shirt'?'pattern-a4.pdf':'pattern.pdf'))
+      const downloaded=await fetch(base+pdf.url);assert.equal(downloaded.status,200);assert.equal(downloaded.headers.get('content-type'),'application/pdf')
+      assert.equal(Buffer.from(await downloaded.arrayBuffer()).subarray(0,5).toString(),'%PDF-')
+    }
+    const blocked=await fetch(base+'/api/draft',{method:'POST',headers:{'Content-Type':'application/json','Origin':'https://example.com'},body:'{}'})
+    assert.equal(blocked.status,403)
+    const invalid=await fetch(base+'/api/draft',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({design:'camp-shirt'})})
+    assert.equal(invalid.status,400)
+    assert.equal((await fetch(base+'/files/not-real/pattern.pdf')).status,404)
+  }finally{await new Promise(resolve=>server.close(resolve))}
+})

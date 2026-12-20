@@ -1,6 +1,6 @@
 {
   "name": "pattern-mcp",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Local MCP toolkit for parametric garment patterns",
   "type": "module",
   "bin": {
@@ -11,7 +11,8 @@
     "demo": "node src/cli.js examples/toy-shirt.json examples/output",
     "start": "node src/server.js",
     "demo:camp": "node src/cli.js examples/camp-shirt.json examples/camp-output",
-    "pattern": "node src/wizard.js"
+    "pattern": "node src/wizard.js",
+    "web": "node src/web.js"
   },
   "engines": {
     "node": ">=22"
