@@ -1,0 +1,11 @@
+{
+  "garment": "short-sleeve shirt",
+  "style": "relaxed Hawaiian-inspired",
+  "color": "bright cream base",
+  "print": "tropical botanical",
+  "fabric": {"type": "woven cotton", "stretch": "none", "width_mm": null},
+  "fit": "relaxed",
+  "collar": "camp collar (not supported by initial adapter)",
+  "measurements_mm": {},
+  "status": "needs measurements and physical fitting"
+}

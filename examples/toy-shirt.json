@@ -1,0 +1,4 @@
+{
+  "measurements": {"neck":130,"chest":140,"waist":130,"belly":140,"backLength":70,"frontLength":60,"shoulderWidth":45,"upperArm":50,"sleeveLength":30},
+  "options": {"ease":15,"allowance":4,"overlap":6,"collarHeight":8}
+}

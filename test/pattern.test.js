@@ -1,0 +1,59 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import fs from 'node:fs/promises'
+import os from 'node:os'
+import path from 'node:path'
+import {draftToy,checkPattern} from '../src/model.js'
+import {exportPattern} from '../src/export.js'
+import {Client} from '@modelcontextprotocol/sdk/client/index.js'
+import {StdioClientTransport} from '@modelcontextprotocol/sdk/client/stdio.js'
+const sample=JSON.parse(await fs.readFile(new URL('../examples/toy-shirt.json',import.meta.url)))
+test('all ten declared joins and all rings pass',()=>{
+  const model=draftToy(sample.measurements,sample.options),report=checkPattern(model)
+  assert.equal(model.panels.length,5);assert.equal(report.seams.length,10);assert.ok(report.pass)
+  assert.ok(report.rings.every(r=>r.pass))
+  assert.equal(model.panels.find(p=>p.id==='sleeve').count,2)
+})
+test('measure change rebuilds outlines and preserves declared joins',()=>{
+  const original=draftToy(sample.measurements,sample.options)
+  const model=draftToy({...sample.measurements,belly:155},sample.options)
+  assert.notDeepEqual(original.panels[0].outline,model.panels[0].outline)
+  assert.ok(checkPattern(model).pass)
+})
+test('invalid input and altered seam are caught',()=>{
+  assert.throws(()=>draftToy({...sample.measurements,chest:0},sample.options))
+  assert.throws(()=>draftToy({...sample.measurements,upperArm:200},sample.options))
+  const model=draftToy(sample.measurements,sample.options)
+  model.panels[1].seams.shoulder[1][0]+=3
+  assert.equal(checkPattern(model).pass,false)
+})
+test('exports five real files with unit metadata',async()=>{
+  const dir=await fs.mkdtemp(path.join(os.tmpdir(),'pattern-test-'))
+  const files=await exportPattern(draftToy(sample.measurements,sample.options),dir)
+  assert.equal(files.length,5)
+  assert.match(await fs.readFile(files[2],'utf8'),/width="[\d.]+mm"/)
+  assert.match(await fs.readFile(files[3],'utf8'),/\$INSUNITS\n70\n4/)
+  assert.match((await fs.readFile(files[4])).subarray(0,8).toString(),/%PDF-/)
+})
+test('real MCP stdio handshake and tool call',async()=>{
+  const client=new Client({name:'pattern-test',version:'1.0.0'})
+  const transport=new StdioClientTransport({command:process.execPath,args:[new URL('../src/server.js',import.meta.url).pathname]})
+  try{
+    await client.connect(transport)
+    const tools=await client.listTools()
+    assert.ok(tools.tools.some(t=>t.name==='draft_pattern'))
+    const drafted=await client.callTool({name:'draft_pattern',arguments:sample})
+    assert.equal(drafted.isError,undefined)
+    const model=JSON.parse(drafted.content[0].text)
+    const checked=await client.callTool({name:'check_pattern',arguments:{model}})
+    assert.ok(JSON.parse(checked.content[0].text).pass)
+  }finally{await client.close()}
+})
+test('FreeSewing adult short sleeve draft returns real SVG',async()=>{
+  const {simonSpec,draftSimon}=await import('../src/freesewing.js')
+  const {cisMaleAdult40}=await import('@freesewing/models')
+  assert.ok(simonSpec().required.includes('chest'))
+  const result=draftSimon(cisMaleAdult40,{chestEase:.25,waistEase:.25,hipsEase:.25})
+  assert.ok(result.svg.length>10000)
+  assert.equal(result.settings.options.sleeveStyle,'short')
+})

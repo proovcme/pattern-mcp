@@ -1,0 +1,212 @@
+{
+  "pass": true,
+  "seams": [
+    {
+      "a": [
+        "back.shoulderL"
+      ],
+      "b": [
+        "front_right.shoulder"
+      ],
+      "left": 19.85,
+      "right": 19.85,
+      "delta": 0,
+      "pass": true
+    },
+    {
+      "a": [
+        "back.shoulderR"
+      ],
+      "b": [
+        "front_left.shoulder"
+      ],
+      "left": 19.85,
+      "right": 19.85,
+      "delta": 0,
+      "pass": true
+    },
+    {
+      "a": [
+        "back.sideL"
+      ],
+      "b": [
+        "front_right.side"
+      ],
+      "left": 31.25,
+      "right": 31.25,
+      "delta": 0,
+      "pass": true
+    },
+    {
+      "a": [
+        "back.sideR"
+      ],
+      "b": [
+        "front_left.side"
+      ],
+      "left": 31.25,
+      "right": 31.25,
+      "delta": 0,
+      "pass": true
+    },
+    {
+      "a": [
+        "back.armL"
+      ],
+      "b": [
+        "sleeve.capBack"
+      ],
+      "left": 28.75,
+      "right": 28.75,
+      "delta": 0,
+      "pass": true
+    },
+    {
+      "a": [
+        "front_right.arm"
+      ],
+      "b": [
+        "sleeve.capFront"
+      ],
+      "left": 28.75,
+      "right": 28.75,
+      "delta": 0,
+      "pass": true
+    },
+    {
+      "a": [
+        "back.armR"
+      ],
+      "b": [
+        "sleeve.capBack"
+      ],
+      "left": 28.75,
+      "right": 28.75,
+      "delta": 0,
+      "pass": true
+    },
+    {
+      "a": [
+        "front_left.arm"
+      ],
+      "b": [
+        "sleeve.capFront"
+      ],
+      "left": 28.75,
+      "right": 28.75,
+      "delta": 0,
+      "pass": true
+    },
+    {
+      "a": [
+        "sleeve.underL"
+      ],
+      "b": [
+        "sleeve.underR"
+      ],
+      "left": 30,
+      "right": 30,
+      "delta": 0,
+      "pass": true
+    },
+    {
+      "a": [
+        "back.neck",
+        "front_left.neck",
+        "front_right.neck"
+      ],
+      "b": [
+        "collar_band.neck"
+      ],
+      "left": 137.5,
+      "right": 137.5,
+      "delta": 0,
+      "pass": true
+    }
+  ],
+  "rings": [
+    {
+      "panel": "back",
+      "kind": "outline",
+      "area": 4494.82619046406,
+      "crossings": 0,
+      "zeroEdges": 0,
+      "pass": true
+    },
+    {
+      "panel": "back",
+      "kind": "cut",
+      "area": 5782.648627999999,
+      "crossings": 0,
+      "zeroEdges": 0,
+      "pass": true
+    },
+    {
+      "panel": "front_left",
+      "kind": "outline",
+      "area": 2241.3856953793506,
+      "crossings": 0,
+      "zeroEdges": 0,
+      "pass": true
+    },
+    {
+      "panel": "front_left",
+      "kind": "cut",
+      "area": 3090.437378,
+      "crossings": 0,
+      "zeroEdges": 0,
+      "pass": true
+    },
+    {
+      "panel": "front_right",
+      "kind": "outline",
+      "area": 2241.3856953793506,
+      "crossings": 0,
+      "zeroEdges": 0,
+      "pass": true
+    },
+    {
+      "panel": "front_right",
+      "kind": "cut",
+      "area": 3090.437378,
+      "crossings": 0,
+      "zeroEdges": 0,
+      "pass": true
+    },
+    {
+      "panel": "sleeve",
+      "kind": "outline",
+      "area": 1725,
+      "crossings": 0,
+      "zeroEdges": 0,
+      "pass": true
+    },
+    {
+      "panel": "sleeve",
+      "kind": "cut",
+      "area": 2489,
+      "crossings": 0,
+      "zeroEdges": 0,
+      "pass": true
+    },
+    {
+      "panel": "collar_band",
+      "kind": "outline",
+      "area": 2200,
+      "crossings": 0,
+      "zeroEdges": 0,
+      "pass": true
+    },
+    {
+      "panel": "collar_band",
+      "kind": "cut",
+      "area": 3492,
+      "crossings": 0,
+      "zeroEdges": 0,
+      "pass": true
+    }
+  ],
+  "limitations": [
+    "Only declared seam lengths and polygon integrity; not fit, ease distribution, stitchability or physical validation."
+  ]
+}

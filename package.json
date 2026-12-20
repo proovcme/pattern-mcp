@@ -1,0 +1,31 @@
+{
+  "name": "pattern-mcp",
+  "version": "0.1.0",
+  "description": "Local MCP toolkit for parametric garment patterns",
+  "type": "module",
+  "bin": {
+    "pattern-mcp": "./src/server.js"
+  },
+  "scripts": {
+    "test": "node --test",
+    "demo": "node src/cli.js examples/toy-shirt.json examples/output",
+    "start": "node src/server.js"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "@freesewing/config": "4.10.2",
+    "@freesewing/core": "4.10.2",
+    "@freesewing/plugin-transform": "4.10.2",
+    "@freesewing/simon": "4.10.2",
+    "@modelcontextprotocol/sdk": "1.32.3",
+    "clipper-lib": "^6.4.2",
+    "pdfkit": "^0.17.2",
+    "zod": "^3.25.0"
+  },
+  "devDependencies": {
+    "@freesewing/models": "4.10.2"
+  }
+}

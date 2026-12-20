@@ -1,0 +1,676 @@
+{
+  "schema": "pattern-mcp/v1",
+  "design": "toy-drop-shoulder",
+  "units": "mm",
+  "measurements": {
+    "neck": 130,
+    "chest": 140,
+    "waist": 130,
+    "belly": 140,
+    "backLength": 70,
+    "frontLength": 60,
+    "shoulderWidth": 45,
+    "upperArm": 50,
+    "sleeveLength": 30
+  },
+  "options": {
+    "ease": 15,
+    "allowance": 4,
+    "overlap": 6,
+    "collarHeight": 8
+  },
+  "panels": [
+    {
+      "id": "back",
+      "outline": [
+        [
+          0,
+          28.71289997544658
+        ],
+        [
+          18.9,
+          0
+        ],
+        [
+          38.75,
+          0
+        ],
+        [
+          38.75,
+          28.75
+        ],
+        [
+          38.75,
+          60
+        ],
+        [
+          0,
+          70
+        ],
+        [
+          -38.75,
+          60
+        ],
+        [
+          -38.75,
+          28.75
+        ],
+        [
+          -38.75,
+          0
+        ],
+        [
+          -18.9,
+          0
+        ]
+      ],
+      "seams": {
+        "shoulderL": [
+          [
+            -38.75,
+            0
+          ],
+          [
+            -18.9,
+            0
+          ]
+        ],
+        "shoulderR": [
+          [
+            18.9,
+            0
+          ],
+          [
+            38.75,
+            0
+          ]
+        ],
+        "neck": [
+          [
+            -18.9,
+            0
+          ],
+          [
+            0,
+            28.71289997544658
+          ],
+          [
+            18.9,
+            0
+          ]
+        ],
+        "armL": [
+          [
+            -38.75,
+            0
+          ],
+          [
+            -38.75,
+            28.75
+          ]
+        ],
+        "armR": [
+          [
+            38.75,
+            0
+          ],
+          [
+            38.75,
+            28.75
+          ]
+        ],
+        "sideL": [
+          [
+            -38.75,
+            28.75
+          ],
+          [
+            -38.75,
+            60
+          ]
+        ],
+        "sideR": [
+          [
+            38.75,
+            28.75
+          ],
+          [
+            38.75,
+            60
+          ]
+        ]
+      },
+      "count": 1,
+      "allowance": 4,
+      "cut": [
+        [
+          0,
+          21.438
+        ],
+        [
+          16.744,
+          -4
+        ],
+        [
+          42.75,
+          -4
+        ],
+        [
+          42.75,
+          63.099
+        ],
+        [
+          0,
+          74.131
+        ],
+        [
+          -42.75,
+          63.099
+        ],
+        [
+          -42.75,
+          -4
+        ],
+        [
+          -16.744,
+          -4
+        ]
+      ],
+      "grain": [
+        [
+          0,
+          32.712899975446575
+        ],
+        [
+          0,
+          57
+        ]
+      ],
+      "note": ""
+    },
+    {
+      "id": "front_left",
+      "outline": [
+        [
+          0,
+          28.71289997544658
+        ],
+        [
+          18.9,
+          0
+        ],
+        [
+          38.75,
+          0
+        ],
+        [
+          38.75,
+          28.75
+        ],
+        [
+          38.75,
+          60
+        ],
+        [
+          0,
+          60
+        ],
+        [
+          -6,
+          60
+        ],
+        [
+          -6,
+          28.71289997544658
+        ]
+      ],
+      "seams": {
+        "shoulder": [
+          [
+            18.9,
+            0
+          ],
+          [
+            38.75,
+            0
+          ]
+        ],
+        "neck": [
+          [
+            0,
+            28.71289997544658
+          ],
+          [
+            18.9,
+            0
+          ]
+        ],
+        "arm": [
+          [
+            38.75,
+            0
+          ],
+          [
+            38.75,
+            28.75
+          ]
+        ],
+        "side": [
+          [
+            38.75,
+            28.75
+          ],
+          [
+            38.75,
+            60
+          ]
+        ]
+      },
+      "count": 1,
+      "allowance": 4,
+      "cut": [
+        [
+          42.75,
+          64
+        ],
+        [
+          -10,
+          64
+        ],
+        [
+          -10,
+          24.713
+        ],
+        [
+          -2.156,
+          24.713
+        ],
+        [
+          16.744,
+          -4
+        ],
+        [
+          42.75,
+          -4
+        ]
+      ],
+      "grain": [
+        [
+          19.375,
+          32.712899975446575
+        ],
+        [
+          19.375,
+          57
+        ]
+      ],
+      "note": "Fold placket on centre line x=0"
+    },
+    {
+      "id": "front_right",
+      "outline": [
+        [
+          0,
+          28.71289997544658
+        ],
+        [
+          -18.9,
+          0
+        ],
+        [
+          -38.75,
+          0
+        ],
+        [
+          -38.75,
+          28.75
+        ],
+        [
+          -38.75,
+          60
+        ],
+        [
+          0,
+          60
+        ],
+        [
+          6,
+          60
+        ],
+        [
+          6,
+          28.71289997544658
+        ]
+      ],
+      "seams": {
+        "shoulder": [
+          [
+            -18.9,
+            0
+          ],
+          [
+            -38.75,
+            0
+          ]
+        ],
+        "neck": [
+          [
+            0,
+            28.71289997544658
+          ],
+          [
+            -18.9,
+            0
+          ]
+        ],
+        "arm": [
+          [
+            -38.75,
+            0
+          ],
+          [
+            -38.75,
+            28.75
+          ]
+        ],
+        "side": [
+          [
+            -38.75,
+            28.75
+          ],
+          [
+            -38.75,
+            60
+          ]
+        ]
+      },
+      "count": 1,
+      "allowance": 4,
+      "cut": [
+        [
+          2.156,
+          24.713
+        ],
+        [
+          10,
+          24.713
+        ],
+        [
+          10,
+          64
+        ],
+        [
+          -42.75,
+          64
+        ],
+        [
+          -42.75,
+          -4
+        ],
+        [
+          -16.744,
+          -4
+        ]
+      ],
+      "grain": [
+        [
+          -19.375,
+          32.712899975446575
+        ],
+        [
+          -19.375,
+          57
+        ]
+      ],
+      "note": "Fold placket on centre line x=0"
+    },
+    {
+      "id": "sleeve",
+      "outline": [
+        [
+          0,
+          0
+        ],
+        [
+          57.5,
+          0
+        ],
+        [
+          57.5,
+          30
+        ],
+        [
+          0,
+          30
+        ]
+      ],
+      "seams": {
+        "capFront": [
+          [
+            0,
+            0
+          ],
+          [
+            28.75,
+            0
+          ]
+        ],
+        "capBack": [
+          [
+            28.75,
+            0
+          ],
+          [
+            57.5,
+            0
+          ]
+        ],
+        "underL": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            30
+          ]
+        ],
+        "underR": [
+          [
+            57.5,
+            0
+          ],
+          [
+            57.5,
+            30
+          ]
+        ]
+      },
+      "count": 2,
+      "allowance": 4,
+      "cut": [
+        [
+          61.5,
+          34
+        ],
+        [
+          -4,
+          34
+        ],
+        [
+          -4,
+          -4
+        ],
+        [
+          61.5,
+          -4
+        ]
+      ],
+      "grain": [
+        [
+          28.75,
+          0
+        ],
+        [
+          28.75,
+          30
+        ]
+      ],
+      "note": "Cut 2; mark cap midpoint"
+    },
+    {
+      "id": "collar_band",
+      "outline": [
+        [
+          0,
+          0
+        ],
+        [
+          137.5,
+          0
+        ],
+        [
+          137.5,
+          16
+        ],
+        [
+          0,
+          16
+        ]
+      ],
+      "seams": {
+        "neck": [
+          [
+            0,
+            0
+          ],
+          [
+            137.5,
+            0
+          ]
+        ]
+      },
+      "count": 1,
+      "allowance": 4,
+      "cut": [
+        [
+          141.5,
+          20
+        ],
+        [
+          -4,
+          20
+        ],
+        [
+          -4,
+          -4
+        ],
+        [
+          141.5,
+          -4
+        ]
+      ],
+      "grain": [
+        [
+          0,
+          8
+        ],
+        [
+          137.5,
+          8
+        ]
+      ],
+      "note": "Fold lengthwise; prototype straight band, not camp collar"
+    }
+  ],
+  "joins": [
+    {
+      "a": [
+        "back.shoulderL"
+      ],
+      "b": [
+        "front_right.shoulder"
+      ]
+    },
+    {
+      "a": [
+        "back.shoulderR"
+      ],
+      "b": [
+        "front_left.shoulder"
+      ]
+    },
+    {
+      "a": [
+        "back.sideL"
+      ],
+      "b": [
+        "front_right.side"
+      ]
+    },
+    {
+      "a": [
+        "back.sideR"
+      ],
+      "b": [
+        "front_left.side"
+      ]
+    },
+    {
+      "a": [
+        "back.armL"
+      ],
+      "b": [
+        "sleeve.capBack"
+      ]
+    },
+    {
+      "a": [
+        "front_right.arm"
+      ],
+      "b": [
+        "sleeve.capFront"
+      ]
+    },
+    {
+      "a": [
+        "back.armR"
+      ],
+      "b": [
+        "sleeve.capBack"
+      ]
+    },
+    {
+      "a": [
+        "front_left.arm"
+      ],
+      "b": [
+        "sleeve.capFront"
+      ]
+    },
+    {
+      "a": [
+        "sleeve.underL"
+      ],
+      "b": [
+        "sleeve.underR"
+      ]
+    },
+    {
+      "a": [
+        "back.neck",
+        "front_left.neck",
+        "front_right.neck"
+      ],
+      "b": [
+        "collar_band.neck"
+      ]
+    }
+  ],
+  "warnings": [
+    "Experimental straight-edge block; not a fitted human shirt. Physical toile required.",
+    "Chest measurement must be supplied; toy example uses belly as an explicit assumption.",
+    "ShoulderWidth guides neckline only; drop shoulder is determined by torso width.",
+    "Collar is a straight band, not a lapel or camp collar."
+  ]
+}
